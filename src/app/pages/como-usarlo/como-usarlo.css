@@ -1,0 +1,121 @@
+/* Parte de la demo */
+.demo-app {
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.demo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.demo-header h4 {
+  margin: 0;
+  color: var(--color-texto);
+  font-size: 1.15rem;
+}
+
+.counter {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.todo-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.todo-form input:focus {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(221, 0, 49, 0.12);
+}
+
+.todo-form button {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.todo-form button:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.todo-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.todo-lista li {
+  display: flex;
+  justify-content : space-between;
+  align-items: center;
+  background-color: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  flex: 1;
+  color: var(--color-texto);
+}
+
+.todo-lista li.completed span {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.delete-btn {
+  background-color: transparent;
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  border-radius: 4px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: #fee2e2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.empty-state {
+  justify-content: center !important;
+  color: var(--color-texto-suave);
+  font-style: italic;
+}

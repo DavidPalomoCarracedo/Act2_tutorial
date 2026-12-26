@@ -1,0 +1,30 @@
+/* Exclusivo justificación */
+.req-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.req-box {
+  background-color: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.req-box h4 {
+  margin: 0 0 0.75rem 0;
+  color: var(--color-texto);
+  font-size: 1.05rem;
+}
+
+.req-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--color-texto);
+}
+
+.req-box li {
+  margin-bottom: 0.4rem;
+}

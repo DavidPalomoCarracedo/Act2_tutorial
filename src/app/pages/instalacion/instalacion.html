@@ -1,0 +1,106 @@
+<section class="pagina-sec">
+  <header class="section-header">
+    <span class="etiqueta">Apartado 2</span>
+    <h2>Instalación</h2>
+    <p class="subtitle">
+      En este apartado incluyo una pequeña guía para la preparación del equipo.
+    </p>
+  </header>
+
+  <article class="contenido-block">
+    <h3>¿Se precisa instalación?</h3>
+    <p>
+      <strong>Sí.</strong>
+       Aunque Angular genera aplicaciones que se ejecutan finalmente en el navegador web, 
+       antes de programarlas o siquiera poder usar sus herramientas de línea de comandos
+       es necesario instalar <strong>Node.js</strong> y la herramienta oficial 
+      <strong>Angular CLI</strong> en el ordenador.
+    </p>
+  </article>
+
+  <article class="contenido-block">
+    <h3>Versiones necesarias y recomendadas</h3>
+    <ul class="tech-lista">
+      <li><strong>Node.js:</strong> 
+         Versiones a partir de la 22.22.3.
+         También es recomendable instalar una versión LTS si se está empezando a usar Angular.</li>
+      <li><strong>Angular CLI:</strong>
+         Mejor, la última versión disponible</li>
+      <li><strong>Editor de código:</strong>
+         Angular recomienda Visual Studio Code junto con la extensión <em>Angular Language Service</em>.</li>
+      <li><strong>Git:</strong>
+         Indispensable para subir y publicar el proyecto en GitHub Pages,
+         aunque es opcional si sólo se va a programar en local.</li>
+    </ul>
+  </article>
+
+  <article class="contenido-block">
+    <h3>Pasos para realizar la instalación</h3>
+    
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <div class="step-body">
+        <h4>Instalar Node.js</h4>
+        <p>Descarga e instala el instalador oficial desde <strong>nodejs.org</strong>.
+           Al terminar, se puede abrir una terminal en Visual Studio Code
+           y comprobar la instalación con los siguientes comandos:</p>
+        <pre class="code-box"><code>node -v
+npm -v</code></pre>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <div class="step-body">
+        <h4>Instalar Angular CLI</h4>
+        <p>Ejecuta el siguiente comando en la terminal.
+        </p>
+        <pre class="code-box"><code>npm install -g &#64;angular/cli</code></pre>
+                <h4>Verificar la instalación</h4>
+        <p>Comprueba que Angular CLI está listo y revisa las versiones instaladas:</p>
+        <pre class="code-box"><code>ng version</code></pre>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <div class="step-body">
+        <h4>Crea un nuevo proyecto</h4>
+        <p>Para crear un nuevo proyecto, se utiliza el comando <code>ng new</code>.</p>
+        <pre class="code-box"><code>ng new &lt;project-name&gt;</code></pre>
+      </div>
+    </div>
+  </article>
+
+<article class="content-block">
+    <h3>Variables de entorno y base de datos</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>Rutas</h4>
+        <p>Al instalar Node.js y Angular CLI de forma global,
+           los ejecutables se guardan en la carpeta de binarios de <code>npm</code> 
+           (en Windows suele estar en <code>AppData\Roaming\npm</code>).
+           Las dependencias específicas de cada proyecto se guardan siempre dentro de su carpeta <code>node_modules/</code>.</p>
+      </div>
+      <div class="info-card">
+        <h4>Variables de entorno</h4>
+        <p>Las <strong>variables de entorno</strong>
+           indican al sistema operativo dónde buscar los programas ejecutables cuando escribes un comando en cualquier terminal.
+           En el caso de Angular, las rutas clave deben figurar en la variable del sistema <code>PATH</code>
+           Normalmente el instalador de Node.js añade automáticamente las rutas necesarias a la variable.
+        </p>
+        <p>Angular es capaz de modificar las variables de entorno 
+            según se ejecute en local o en la red de forma automática.
+        </p>
+      </div>
+      <div class="info-card">
+        <h4>¿Necesita base de datos?</h4>
+        <p><strong>No.</strong>
+           Angular es un framework de <em>front-end</em> que se ejecuta en el cliente. 
+           No requiere ninguna base de datos local para funcionar,
+           aunque en aplicaciones reales puede conectarse a APIs o servidores externos que sí las utilicen.
+        </p>
+      </div>
+    </div>
+  </article>
+</section>

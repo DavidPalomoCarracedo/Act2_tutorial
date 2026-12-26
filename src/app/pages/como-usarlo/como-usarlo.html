@@ -1,0 +1,125 @@
+<section class="pagina-sec">
+  <header class="section-header">
+    <span class="etiqueta">Apartado 4</span>
+    <h2>Utilización del framework</h2>
+    <p class="subtitle">
+      Superado el primer paso, vamos a algo más complejo que realmente aplique el potencial interactivo de Angular.
+      He elegido un ejemplo práctico: un Gestor de tareas con el que el usuario puede interactuar directamente.
+      Todo ello sin necesidad de importar la página desde el servidor de nuevo,
+      pues la página se modifica en tiempo real.
+    </p>
+  </header>
+
+  <article class="contenido-block">
+    <h3>1. ¿Cómo empezar a crear una aplicación base?</h3>
+    <p>
+      Angular utiliza la arquiectura de programación orientada a componentes.
+      Así, las aplicaciones se construyen combinando <strong>componentes</strong> independientes.
+      Cada componente agrupa tres archivos: su lógica en <code>.ts</code>, su estructura en <code>.html</code> y su diseño en <code>.css</code>.
+    </p>
+    <p>
+      Para generar un nuevo componente de ejemplo desde la terminal del editor de código,
+      se utiliza el comando mostrado a continuación. 
+      En este caso, se creará un componente llamado <code>gestion-tareas</code> dentro de la carpeta <code>pages</code>:
+    </p>
+    <pre class="code-box"><code>ng generate component pages/gestion-tareas</code></pre>
+  </article>
+
+  <article class="contenido-block">
+    <h3>2. Demo del Gestor de Tareas</h3>
+    <p>
+      En esta demostración, puedes probar a añadir nuevas tareas,
+      marcarlas como completadas o eliminarlas.
+      Toda la interfaz se actualiza automáticamente gracias a la reactividad de Angular:
+    </p>
+
+    <div class="demo-app">
+      <div class="demo-header">
+        <h4>Mis Tareas de Desarrollo de Aplicaciones en Red</h4>
+        <span class="counter">{{ tareasPendientes }} pendientes</span>
+      </div>
+
+      <form class="todo-form" (ngSubmit)="agregarTarea()">
+        <input
+          type="text"
+          name="nuevaTarea"
+          [(ngModel)]="nuevaTarea"
+          placeholder="Escribe una nueva tarea..."
+          autocomplete="off"
+        />
+        <button type="submit">Añadir</button>
+      </form>
+
+      <ul class="todo-lista">
+        @for (tarea of tareas; track tarea.id) {
+          <li [class.completed]="tarea.completada">
+            <label class="todo-item">
+              <input
+                type="checkbox"
+                [checked]="tarea.completada"
+                (change)="alternarEstado(tarea)"
+              />
+              <span>{{ tarea.texto }}</span>
+            </label>
+            <button
+              type="button"
+              class="delete-btn"
+              (click)="eliminarTarea(tarea.id)"
+              title="Eliminar tarea"
+            >
+              Eliminar
+            </button>
+          </li>
+        } @empty {
+          <li class="empty-state">No hay tareas en la lista. ¡Añade la primera!</li>
+        }
+      </ul>
+    </div>
+  </article>
+
+  <article class="contenido-block">
+    <h3>3. Ideas clave de este ejemplo útiles para crear aplicaciones</h3>
+    <ul class="tech-lista">
+      <li>
+        <strong>La magia está en el archivo (<code>gestion-tareas.ts</code>)</strong>. 
+        Aquí se ha programado la lógica de la aplicación a través de clases.
+        En este caso, se incluye el array <code>tareas</code> 
+        que almacena los objetos de cada tarea y los métodos para añadir, eliminar o alternar su estado.
+        Se pueden importar herramientas y clases desde el amplio catálogo que ofrece Angular. 
+        En este caso, se ha importado <code>FormsModule</code>.
+        También la función de Angulas <code>@Component</code> que permite añadir metadatos a una clase de Typescript.
+      </li>
+      <li>
+        <strong>Enlace bidireccional (<code>[(ngModel)]</code>):</strong> 
+        Usando la directiva ngModel de FormsModule, se crea una variable con un doble enlace.
+        Por un lado, la variable <code>nuevaTarea</code> se actualiza automáticamente con lo que el usuario escribe en el campo de texto.
+        Por otro lado, si se modifica la variable desde el código, el campo de texto también.
+      </li>
+      <li>
+        <strong>Control de flujo (<code>&#64;for</code> / <code>&#64;empty</code>):</strong>
+        Las versiones más modernas de Angular incorporaron bloques de control de flujo.
+        Integrados dentro del html, Angular los "traduce" a código Javascript que el navegador utiliza para funcionar autónomamente.
+        En este caso, recorre el array creado y genera una lista con sus valores o indica un resultado alternativo si está vacío.
+      </li>
+      <li>
+        <strong>Eventos (<code>(ngSubmit)</code>):</strong>
+        En lugar de los tradicionales eventos y su submit, Angular utiliza ngSubmit. 
+        Esto permite Escuchar las acciones del usuario para ejecutar eventos sin necesidad de recargar la página.
+      </li>
+    </ul>
+  </article>
+
+  <article class="contenido-block">
+    <h3>4. Visualizar los resultados de la ejecución</h3>
+    <p>
+      Como se indicó en el aparato 3 <strong>Primer paso</strong>,
+      la siguiente instrucción permite lanzar el servidor y abrir automáticamente la página en el navegador.
+    </p>
+    <pre class="code-box"><code>ng serve -o</code></pre>
+    <p>
+      El proyecto se compilará en memoria y se abrirá automáticamente en
+      <code>http://localhost:4200/</code>, 
+      actualizando la vista cada vez que se modifique cualquier archivo en el editor de código.
+    </p>
+  </article>
+</section>

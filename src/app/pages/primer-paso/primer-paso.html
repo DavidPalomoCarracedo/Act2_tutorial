@@ -1,0 +1,75 @@
+<section class="pagina-sec">
+  <header class="section-header">
+    <span class="etiqueta">Apartado 3</span>
+    <h2>Primeros pasos: Tu primer "Hola Mundo"</h2>
+    <p class="subtitle">
+      En este apartado, vamos a aprender cómo realizar una primera aproximación al framework Angular.
+       Que mejor que saludar con el popular <strong>"Hola mundo!"</strong> para comprobar que todo funciona correctamente.
+    </p>
+  </header>
+
+  <article class="contenido-block">
+    <h3>1. Un nuevo proyecto</h3>
+    <p>
+      Para iniciar un proyecto, abre el editor de código que hayas elegido.
+      La selección de Angular es Visual Studio Code, pero puedes optar por otro de tu elección. 
+      Abre la terminal integrada en en el editor y ejecuta el comando de creación como se muestra aquí debajo. 
+      En este ejemplo, llamaré al proyecto <code>mi-primer-angular</code>:
+    </p>
+    <pre class="code-box"><code>ng new mi-primer-angular --routing --style=css</code></pre>
+  </article>
+
+  <article class="contenido-block">
+    <h3>2. Abrir el proyecto y lanzar el servidor</h3>
+    <p>
+      En la terminal, sitúate en la carpeta creada con la instrucción anterior
+      y arranca el servidor local de desarrollo con el parámetro <code>-o</code> 
+      para que se abra automáticamente en el navegador. Usa el comando que se muestra en la pantalla.
+    </p>
+    <pre class="code-box"><code>cd mi-primer-angular
+ng serve -o</code></pre>
+    <p>
+      Si todo ha ido bien, la consola comenzará a escuchar los cambios en <code>http://localhost:4200/</code>
+      y en el navegador podrás ver la pantalla de bienvenida Angular que Angular ofrece por defecto.
+    </p>
+  </article>
+
+  <article class="contenido-block">
+    <h3>3. Implementar el proyecto</h3>
+    <p>
+      Busca en el explorador de tu editor de código y abre la carpeta <code>src/app/</code>.
+      Localiza el archivo <strong><code>app.html</code></strong>.
+      Es el punto de partida de todo el proyecto desde donde se va enlazando el resto de la página.
+      Si buscas ayuda online, ten cuidado, pues el archivo se llamaba <code>app.component.html</code> en versiones anteriores. 
+      Borra todo el contenido de ejemplo y escribe tu código html. 
+      Por ejemplo, lo que se muestra a continuación:
+    </p>
+    <pre class="code-box"><code>&lt;main style="text-align: center; margin-top: 50px; font-family: sans-serif;"&gt;
+  &lt;h1 style="color: #16a34a;"&gt;Hola Mundo!&lt;/h1&gt;
+  &lt;p&gt;Parece que todo va como debería.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+  </article>
+
+  <article class="contenido-block">
+    <h3>4. Resultado</h3>
+    <p>
+      Para que se actualice en el servidor, hay que guardar los cambios.
+      Yo tengo puesto el guardado automático, que me evita la molestia, pero queda a tu elección. 
+      Si lo haces manualmente, es importante guardar todos los cambios,
+      no sólo los del archivo que tengas abierto. Usa <code>Save All</code>. 
+      Angular compilará el proyecto actualizando el navegadory mostrando la página
+    </p>
+    <div class="preview-box">
+      <div class="browser-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="url-bar">localhost:4200</span>
+      </div>
+      <div class="browser-contenido">
+        <h4>Hola Mundo!</h4>
+        <p>Parece que todo va como debería.</p>
+      </div>
+    </div>
+  </article>
+</section>

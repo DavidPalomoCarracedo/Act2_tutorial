@@ -1,0 +1,86 @@
+<section class="pagina-sec">
+  <header class="section-header">
+    <span class="etiqueta">Apartado 6</span>
+    <h2>Conclusion</h2>
+    <p class="subtitle">
+      Último apartado del tutorial en el que hago un pequeño balance
+      sobre el grado de consecución de los objetivos de la actividad alcanzados, 
+      el alcance de la guía y cómo se podría seguir avanzando en Angular.
+    </p>
+  </header>
+
+  <article class="contenido-block">
+    <h3>1. Alcance del tutorial</h3>
+    <p>
+      Este tutorial tiene un enfoque práctico y gradual que permite empezar a trabajar con Angular un desde cero sin perderse en configuraciones complejas;
+      pero, además, proporciona una visión general de la arquitectura interna del framework y de cómo se organizan los ficheros y componentes.
+      Todo esto permite al usuario intermedio o avanzado comprender mejor el funcionamiento de la aplicación y cómo se relacionan los distintos elementos.
+    </p>
+    <p>
+      A lo largo de las secciones del tutorial, se ha recorrido el ciclo completo de una aplicación web moderna: 
+      desde la justificación teórica y la preparación del entorno en el editor de código, hasta la creación de un componente 
+      interactivo funcional y su publicación en la nube mediante <strong>GitHub Pages</strong>.
+    </p>
+  </article>
+
+  <article class="contenido-block">
+    <h3>2. Objetivos conseguidos</h3>
+    <ul class="tech-lista">
+      <li>
+        <strong>Justificar la utilidad del framework:</strong> 
+        En el primer apartado se ha justificado para qué sirve la tecnología del framework, en concreto el uso de Angular.
+        También se ha adelantado parte de su arquitectura interna y los lenguajes en los que se apoya, así como los prerrequisitos necesarios antes de su utilización.
+      </li>
+      <li>
+        <strong>Comprensión del framework:</strong> 
+        Se ha explicado por qué Angular es un estándar para crear aplicaciones SPA robustas, apoyándose en TypeScript, HTML y CSS.
+      </li>
+      <li>
+        <strong>Entorno operativo listo:</strong> 
+        Se han detallado los pasos exactos de instalación (Node.js, Angular CLI), rutas del sistema, variables de entorno y la ausencia de dependencia de una base de datos local.
+      </li>
+      <li>
+        <strong>Aplicación práctica funcional:</strong>
+        Se ha pasado de un primer <em>"Hola Mundo"</em> a un gestor de tareas interactivo que demuestra el enlace bidireccional (<code>[(ngModel)]</code>), los eventos y el renderizado dinámico (<code>&#64;for</code>).
+      </li>
+      <li>
+        <strong>Dominio de la arquitectura:</strong> 
+        Se ha aclarado cómo se organizan, editan y referencian los componentes, las plantillas y las rutas dentro del proyecto.
+      </li>
+      <li>
+        Por último, se ha realizado un <strong>despliegue real en producción</strong>,
+        El propio tutorial ha sido compilado y publicado como una aplicación web accesible desde cualquier navegador.
+      </li>
+    </ul>
+  </article>
+
+  <article class="contenido-block">
+    <h3>3. Siguientes pasos</h3>
+    <p>
+      Si el lector quiere seguir avanzando en Angular una vez dominada esta base, 
+      lo lógico es explorar los siguientes aspectos:
+    </p>
+    <div class="cards-grid">
+      <div class="info-card">
+        <h4>Conexión con el backend</h4>
+        <p>Comunicar la aplicación con servidores y bases de datos externas, 
+          enviando y recibiendo datos reales en formato JSON, es decir, 
+          ser capaz de realizar las operaciones de lectura, creación, actualización y borrado.
+        </p>
+      </div>
+      <div class="info-card">
+        <h4>Formularios Complejos</h4>
+        <p>Angular permite implementar formaularios mucho más complejos de tipo reactivo.
+          Estos formularios permiten validar en tiempor real.
+          Por ejemplo, usando<code>ReactiveFormsModule</code>.</p>
+      </div>
+      <div class="info-card">
+        <h4>Estado y Signals</h4>
+        <p>El uso de <em>Signals</em> permite que la página no tenga que revisarse entera cuando se altera un dato,
+          si no que se avisa automáticamente de las partes afectadas.
+          También lo que se denominan <em>servicios inyectables</em>
+          que permiten compartir información de forma eficiente entre múltiples componentes.</p>
+      </div>
+    </div>
+  </article>
+</section>

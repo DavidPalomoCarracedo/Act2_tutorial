@@ -1,0 +1,114 @@
+<section class="pagina-sec">
+  <header class="section-header">
+    <span class="etiqueta">Apartado 5</span>
+    <h2>Explicación del funcionamiento</h2>
+    <p class="subtitle">
+      Siguiendo los apartados anteriores, se alcanza una buena visión general.
+      Ha llegado el momento de echar un vistazo a la organización interna de Angular
+      para ver cómo se distribuye todo en ficheros y sus relaciones entre sí.
+    </p>
+  </header>
+
+  <article class="contenido-block">
+    <h3>1. ¿Actúa sobre páginas, ficheros o secciones?</h3>
+    <p>
+      Angular no trabaja con páginas HTML independientes que se recargan desde el servidor, 
+      sino con una <strong>arquitectura basada en componentes</strong>.
+      Todo el sitio <em>vive</em> dentro de un único archivo raíz (<code>index.html</code>)
+      y Angular va mostrando los  <strong>componentes</strong> de forma dinámica.
+    </p>
+    <div class="cards-grid">
+      <div class="info-card">
+        <h4>Componentes (Secciones)</h4>
+        <p>Son los bloques de construcción de la interfaz (un menú, una tarjeta, una página). 
+          Se pueden reutilizar en cualquier otra parte.</p>
+      </div>
+      <div class="info-card">
+        <h4>Enrutamiento (Rutas)</h4>
+        <p>El archivo <code>app.routes.ts</code> 
+          indica qué componente debe mostrarse dentro de la etiqueta
+          <code>&lt;router-outlet&gt;</code> del archivo <code>app.html</code>
+          según la URL del navegador.</p>
+      </div>
+      <div class="info-card">
+        <h4>Servicios (Lógica de la página)</h4>
+        <p>A través de los ficheros <code>.ts</code> en TypeScript, 
+          dedicados a tareas comunes, como pedir datos a un servidor externo 
+          o compartir información entre varios componentes.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <article class="contenido-block">
+    <h3>2. ¿Cómo se editan y modifican los ficheros?</h3>
+    <p>
+      Cada componente de Angular agrupa inicalmente tres archivos principales dentro de su propia carpeta.
+      Se editan directamente en el editor de código y Angular recompila el resultado automáticamente.
+    </p>
+    <ul class="tech-lista">
+      <li>
+        <strong><code>.html</code> (Plantilla):</strong> 
+        Define la estructura visual que verá el usuario (títulos, botones, formularios, enlaces...).
+      </li>
+      <li>
+        <strong><code>.css</code> (Estilos):</strong> 
+        Define los colores, tamaños, diseño, etc. que tendrá la plantilla por defecto.
+        Angular usa un sistema de encapsulamiento, por lo que los estilos de cada bloque de archivos sólo afectan a ese componente
+        y no al resto de la web. 
+        Para modificar estilos globales, se puede usar el archivo <code>styles.css</code> en la raíz del proyecto.
+      </li>
+      <li>
+        <strong><code>.ts</code> (Lógica):</strong> En lenguaje TypeScript, 
+        contiene las variables, los datos y las funciones para las acciones del usuario sobre la plantilla.
+      </li>
+    </ul>
+  </article>
+
+  <article class="contenido-block">
+    <h3>3. ¿Cómo se referencian los ficheros entre sí o desde otras aplicaciones?</h3>
+    <p>
+      En Angular, la comunicación y referencia entre ficheros se realiza de tres maneras principales:
+    </p>
+
+    <div class="step-card">
+      <div class="step-number">A</div>
+      <div class="step-body">
+        <h4>Importaciones de TypeScript (<code>import</code>)</h4>
+        <p>
+          Para usar un componente, servicio o módulo dentro de otro archivo,
+          se importa usando su ruta relativa:
+        </p>
+        <pre class="code-box"><code>import &#123; Justificacion &#125; from './pages/justificacion/justificacion';</code></pre>
+        <p>
+          Esta ruta se especifica en el archivo <code>app.routes.ts</code>.<br>
+          Hay que tener en cuenta que Angular encapsula los archivos de cada componente,
+          por lo que, si no importamos lo que necesitamos, no podremos usarlo en otro componente.
+        </p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">B</div>
+      <div class="step-body">
+        <h4>Mediante selectores HTML personalizados</h4>
+        <p>Cada componente tiene una etiqueta propia que crea en el <strong>decorador @component</strong>. 
+          Una vez importado, se puede insertar en otro archivo HTML como si fuera una etiqueta más:</p>
+        <pre class="code-box"><code>&lt;app-gestion-tareas&gt;&lt;/app-gestion-tareas&gt;</code></pre>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">C</div>
+      <div class="step-body">
+        <h4>Desde otras aplicaciones o una web pública</h4>
+        <p>Al compilar el proyecto con <code>ng build</code>, 
+          Angular genera archivos estáticos estándar (HTML, CSS y JS) en la carpeta <code>dist/</code>.
+          Aunque Angular crea una página interactiva, los datos son temporales y sólo están en la memoria de las variables de la página.
+          Si se recarga la página, se pierden los datos.
+          Para que estos datos pervivan, hay que comunicarse con un servidor backend usando APIs REST.
+        </p>
+      </div>
+    </div>
+  </article>
+</section>

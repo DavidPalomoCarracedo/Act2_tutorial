@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "deploy": "ng build --base-href \"https://davidpalomocarracedo.github.io/Act2_tutorial/\" && npx angular-cli-ghpages --dir=dist/Act2_tutorial/browser"
   },
   "private": true,
   "packageManager": "npm@11.21.3",

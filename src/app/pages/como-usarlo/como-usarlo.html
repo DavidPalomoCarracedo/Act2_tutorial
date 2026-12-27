@@ -122,4 +122,59 @@
       actualizando la vista cada vez que se modifique cualquier archivo en el editor de código.
     </p>
   </article>
+
+  <article class="contenido-block">
+    <h3>5. Despliegue del proyecto en GitHub Pages</h3>
+    <p>
+      Cuando hemos compilado el proyecto correctamente, 
+      podemos subir la <strong>versión compilada</strong> para que sea una web accesible mediante GitHub Pages.
+      También es posible hacerlo mediante otras plataformas, pero al ser la que se he utilizado en las clases,
+      es la que incluyo en este tutorial.
+    </p>
+
+    <h4>1. Subir el código fuente a la rama <code>main</code></h4>
+    <p>
+      Primero tenemos que crear un repositorio vacío en GitHub (con las opción marcada de repositorio público, pero sin marcar <em>Add a README</em>). 
+      Después, desde la terminal integrada de editor de código dentro de la carpeta del proyecto,
+      se ejecutan los siguientes comandos. <br>
+      Aunque antes, hay que configurar la identidad en Git si no se había hehco con anterioridad en el equipo.
+    </p>
+    <p>
+      Si el repositorio no estaba inicializado, el primer comando lo hace y el segundo vincula el repositorio remoto.
+    </p>
+    <pre class="code-box"><code>git init
+git remote add origin https://github.com/TuUsuario/NombreRepositorio.git</code></pre>
+    <p>
+      Nos aseguramos de que la rama principal se llama <code>main</code> y subimos los cambios al repositorio remoto:
+    </p>
+    <pre class="code-box"><code>git branch -M main
+git add .
+git commit -m "Subida inicial del tutorial en Angular"
+git push -u origin main</code></pre>
+
+    <h4>2. Publicar la web compilada en GitHub Pages</h4>
+    <p>
+      Para compilar la aplicación en modo producción y subirla automáticamente a la rama <code>gh-pages</code>, se utiliza la utilidad <code>angular-cli-ghpages</code>.
+    </p>
+    <p>
+      Si no tienes instalada la herramienta de despliegue, se hace con el siguiente comando (solo es necesario hacerlo una vez):
+    </p>
+    <pre class="code-box"><code>npm install -g angular-cli-ghpages</code></pre>
+    <p>
+      Una vez instalada, se compila el proyecto indicando la URL base de GitHub Pages 
+      y se sube la carpeta generada (<code>dist/&lt;proyecto&gt;/browser</code>) a la rama <code>gh-pages</code>.
+    </p>
+    <pre class="code-box"><code>ng build --base-href "https://tuusuario.github.io/NombreRepositorio/"
+npx angular-cli-ghpages --dir=dist/NombreRepositorio/browser</code></pre>
+
+    <h4>3. Cómo mantenerla página actualizada</h4>
+    <ul class="tech-list">
+    <li>
+      <strong>Automatización en <code>package.json</code>:</strong> Para futuras actualizaciones, resulta práctico añadir un script <code>"deploy"</code> en la sección <code>"scripts"</code> de <code>package.json</code> que encadene los pasos de compilación y subida con <code>&&</code>, permitiendo actualizar la web con un único comando: <code>npm run deploy</code>.
+    </li>
+    <li>
+      <strong>Actualización continua:</strong> El comando <code>git push</code> only actualiza el código fuente en la rama <code>main</code>, mientras que <code>npm run deploy</code> recompila y actualiza la página pública en la rama <code>gh-pages</code>.
+    </li>
+    </ul>
+  </article>
 </section>

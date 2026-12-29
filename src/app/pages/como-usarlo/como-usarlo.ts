@@ -20,7 +20,7 @@ export class AplicacionEjemplo {
 
   tareas: Tarea[] = [
     { id: 1, texto: 'Hacer la actividad 1 de la asignatura', completada: true },
-    { id: 2, texto: 'Terminar la actividad 2', completada: false }
+    { id: 2, texto: 'Terminar y entregar la actividad 2', completada: false }
   ];
 
   agregarTarea(): void {
